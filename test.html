@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کۆگای فەرمی - داواکردنی خێرا</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@4amp;500;700&amp;display=swap');
+        body { font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
+                <h1 class="font-bold text-lg text-gray-900">کۆگای ڕاستی</h1>
+            </div>
+            <button onclick="openAdminModal()" class="text-xs font-semibold text-gray-500 hover:text-gray-900 border border-gray-300 rounded-full px-3 py-1.5 transition">
+                بەڕێوەبردن 🛠️
+            </button>
+        </div>
+    </nav>
+
+    <main class="max-w-xl mx-auto p-4 mb-24">
+        
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-center mb-6">
+            <p class="text-emerald-800 font-medium text-sm">🚚 داشکاندنی تایبەت! گەیاندنی خێرا بۆ هەموو کوردستان تەنها لەم هەفتەیەدا.</p>
+        </div>
+
+        <div class="mb-6">
+            <h2 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">1. ئۆفەر یان بڕی داواکراو دیاری بکە</h2>
+            <div id="offersList" class="space-y-3">
+                </div>
+        </div>
+
+        <div class="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm">
+            <h2 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-4">2. زانیارییەکانی گەیاندن پڕبکەرەوە</h2>
+            
+            <form id="customerForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">ناوی تەواو</label>
+                    <input type="text" id="cus_name" required placeholder="بۆ نموونە: ئاکۆ سالار" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">ژمارەی تەلەفۆن</label>
+                    <input type="tel" id="cus_phone" required placeholder="0750 XXXXXXX" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm text-left font-mono" dir="ltr">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">شار / پارێزگا</label>
+                    <select id="cus_city" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm bg-white">
+                        <option value="" disabled selected>شارەکەت هەڵبژێرە...</option>
+                        <option value="سلێمانی">سلێمانی</option>
+                        <option value="هەولێر">هەولێر</option>
+                        <option value="دهۆک">دهۆک</option>
+                        <option value="کەرکوک">کەرکوک</option>
+                        <option value="هەڵەبجە">هەڵەبجە</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">ناونیشانی ورد</label>
+                    <textarea id="cus_address" rows="2" required placeholder="گەڕەک، شەقام، یان نزیک شوێنێکی دیار" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 active:scale-[0.99] text-white font-bold py-4 px-6 rounded-xl shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2 mt-2 text-base">
+                     سەبمیت و ناردنی داواکاری بۆ واتسئاپ 📲
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <div id="adminModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-xl overflow-hidden animate-in fade-in zoom-in duration-200">
+            <div class="bg-gray-900 p-4 text-white flex justify-between items-center">
+                <h3 class="font-bold">کۆنترۆڵی خاوەن دوکان</h3>
+                <button onclick="closeAdminModal()" class="text-gray-400 hover:text-white text-lg font-bold">✕</button>
+            </div>
+            
+            <div id="adminAuth" class="p-6 space-y-4">
+                <p class="text-sm text-gray-500">تکایە پاسوۆردی بەڕێوەبەر دابنێ بۆ گۆڕینی کاڵاکان:</p>
+                <input type="password" id="adminPass" placeholder="پاسوۆرد لێرە بنووسە..." class="w-full px-4 py-2 border rounded-xl outline-none focus:border-gray-900 text-sm">
+                <button onclick="verifyAdmin()" class="w-full bg-gray-900 hover:bg-gray-800 text-white py-2.5 rounded-xl font-bold text-sm transition">چوونە ژوورەوە</button>
+            </div>
+
+            <div id="adminContent" class="p-6 hidden max-h-[400px] overflow-y-auto space-y-4">
+                <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 space-y-3">
+                    <h4 class="font-bold text-xs text-gray-400 uppercase">زیادکردنی ئۆفەری نوێ</h4>
+                    <input type="text" id="new_title" placeholder="ناوی ئۆفەر (بۆ نموونە: سێتی ٣ دانەیی)" class="w-full px-3 py-2 border rounded-lg text-sm">
+                    <input type="text" id="new_price" placeholder="نرخ (بۆ نموونە: ٤٥,٠٠٠ د.ع)" class="w-full px-3 py-2 border rounded-lg text-sm">
+                    <button onclick="addNewProduct()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white py-2 rounded-lg font-bold text-sm transition">زیادکردنی کاڵا ➕</button>
+                </div>
+
+                <h4 class="font-bold text-xs text-gray-400 uppercase pt-2">کاڵاکانی ئێستا</h4>
+                <div id="adminProductsList" class="divide-y divide-gray-100">
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 🛑 لێرەدا ژمارەی تەلەفۆنی کڕیارەکەت دابنێ
+        const whatsappNumber = "9647507332234"; 
+        const adminSecretKey = "123456"; // پاسوۆردی پانێڵی ئەدمین
+
+        // داتای سەرەتایی کاڵاکان
+        const initialProducts = [
+            { id: 1, title: "کۆمبۆی زێڕین (٣ بۆکس)", price: "٦٥,٠٠٠ دینار" },
+            { id: 2, title: "ئۆفەری خێزانی (٢ بۆکس)", price: "٤٥,٠٠٠ دینار" },
+            { id: 3, title: "١ بۆکسی سادە", price: "٢٥,٠٠٠ دینار" }
+        ];
+
+        let products = JSON.parse(localStorage.getItem('cloud_store_db')) || initialProducts;
+        let selectedProduct = products[0] || null;
+
+        function render() {
+            const listContainer = document.getElementById('offersList');
+            const adminListContainer = document.getElementById('adminProductsList');
+            
+            listContainer.innerHTML = '';
+            adminListContainer.innerHTML = '';
+
+            products.forEach(prod => {
+                const isSelected = selectedProduct && selectedProduct.id === prod.id;
+                
+                // لۆدکردنی ستایلی نوێی کارتەکان ڕێک وەک ئەو لینکەی ناردت
+                listContainer.innerHTML += `
+                    <div onclick="selectProduct(${prod.id})" class="border-2 ${isSelected ? 'border-emerald-500 bg-emerald-50/40' : 'border-gray-200 bg-white'} rounded-xl p-4 flex items-center justify-between cursor-pointer transition-all duration-200">
+                        <div class="flex items-center gap-3">
+                            <div class="w-5 h-5 rounded-full border-2 ${isSelected ? 'border-emerald-500 bg-emerald-500' : 'border-gray-300'} flex items-center justify-center transition-all">
+                                ${isSelected ? '<span class="w-2 h-2 rounded-full bg-white"></span>' : ''}
+                            </div>
+                            <span class="font-bold text-gray-900 text-sm">${prod.title}</span>
+                        </div>
+                        <span class="font-bold text-rose-600 text-base font-mono">${prod.price}</span>
+                    </div>
+                `;
+
+                // لۆدکردن لەناو پانێڵی ئەدمین
+                adminListContainer.innerHTML += `
+                    <div class="flex items-center justify-between py-2.5">
+                        <div class="text-sm">
+                            <p class="font-bold text-gray-800">${prod.title}</p>
+                            <p class="text-xs text-gray-500">${prod.price}</p>
+                        </div>
+                        <button onclick="removeProduct(${prod.id})" class="text-xs bg-rose-50 text-rose-600 hover:bg-rose-100 px-2.5 py-1.5 rounded-lg transition font-medium">سڕینەوە 🗑️</button>
+                    </div>
+                `;
+            });
+
+            localStorage.setItem('cloud_store_db', JSON.stringify(products));
+        }
+
+        function selectProduct(id) {
+            selectedProduct = products.find(p => p.id === id);
+            render();
+        }
+
+        // بەشەکانی مۆداڵی ئەدمین
+        function openAdminModal() { document.getElementById('adminModal').classList.remove('hidden'); }
+        function closeAdminModal() {
+            document.getElementById('adminModal').classList.add('hidden');
+            document.getElementById('adminAuth').classList.remove('hidden');
+            document.getElementById('adminContent').classList.add('hidden');
+            document.getElementById('adminPass').value = '';
+        }
+
+        function verifyAdmin() {
+            const pass = document.getElementById('adminPass').value;
+            if (pass === adminSecretKey) {
+                document.getElementById('adminAuth').classList.add('hidden');
+                document.getElementById('adminContent').classList.remove('hidden');
+            } else {
+                alert('پاسوۆردەکە هەڵەیە! ❌');
+            }
+        }
+
+        function addNewProduct() {
+            const title = document.getElementById('new_title').value;
+            const price = document.getElementById('new_price').value;
+
+            if(!title || !price) return alert('تکایە خانەکان پڕبکەرەوە!');
+
+            const p = { id: Date.now(), title, price };
+            products.push(p);
+            if(products.length === 1) selectedProduct = p;
+
+            document.getElementById('new_title').value = '';
+            document.getElementById('new_price').value = '';
+            render();
+        }
+
+        function removeProduct(id) {
+            products = products.filter(p => p.id !== id);
+            if(selectedProduct && selectedProduct.id === id) selectedProduct = products[0] || null;
+            render();
+        }
+
+        // ناردنی فۆڕم بۆ واتسئاپ بە شێوازێکی زۆر ڕێکخراو
+        document.getElementById('customerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if(!selectedProduct) return alert('تکایە سەرەتا ئۆفەرێک دیاری بکە!');
+
+            const name = document.getElementById('cus_name').value;
+            const phone = document.getElementById('cus_phone').value;
+            const city = document.getElementById('cus_city').value;
+            const address = document.getElementById('cus_address').value;
+
+            const text = `*طلب جديد من الموقع 🛒*%0A%0A` +
+                         `*📦 العرض المطلوب:* ${selectedProduct.title}%0A` +
+                         `*💰 السعر:* ${selectedProduct.price}%0A` +
+                         `-------------------------%0A` +
+                         `*👤 الإسم الكامل:* ${name}%0A` +
+                         `*📞 رقم الهاتف:* ${phone}%0A` +
+                         `*📍 المدينة:* ${city}%0A` +
+                         `*🏠 العنوان الكامل:* ${address}`;
+
+            window.open(`https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${text}`, '_blank');
+        });
+
+        render();
+    </script>
+</body>
+</html>
